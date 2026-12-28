@@ -1,69 +1,153 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+
+const movements = [
+  {
+    number: "01",
+    name: "God",
+    question: "Who is God?",
+    description:
+      "The Creator and King of all things—holy, good, and rich in steadfast love.",
+    scripture: "Exodus 34:6",
+    id: "god",
+    tone: "sage",
+  },
+  {
+    number: "02",
+    name: "Mankind",
+    question: "Who are we?",
+    description:
+      "Made in God’s image for life with Him, yet separated from Him by sin.",
+    scripture: "Romans 3:23",
+    id: "mankind",
+    tone: "paper",
+  },
+  {
+    number: "03",
+    name: "Christ",
+    question: "What did God do?",
+    description:
+      "In Jesus, God came near: He lived without sin, died in our place, and rose again.",
+    scripture: "1 Corinthians 15:3–4",
+    id: "christ",
+    tone: "rose",
+  },
+  {
+    number: "04",
+    name: "Response",
+    question: "What is your response?",
+    description:
+      "Turn to Jesus, trust in Him, and receive the new life He freely gives.",
+    scripture: "Romans 10:9",
+    id: "response",
+    tone: "paper",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="eyebrow-line" />
+            The story at the heart of everything
+          </p>
+          <h1>
+            One story.
+            <br />
+            <span>Four movements.</span>
+            <br />
+            A life made new.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-description">
+            The gospel is the good news of who God is, what He has done for us
+            in Jesus, and the invitation to follow Him.
+          </p>
+          <a className="button button-dark" href="#the-story">
+            Explore the story <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="hero-art" aria-label="The four movements of the gospel">
+          <div className="art-orbit orbit-one" />
+          <div className="art-orbit orbit-two" />
+          <div className="story-seal">
+            <span className="seal-label">THE GOSPEL</span>
+            <span className="seal-title">A story of</span>
+            <span className="seal-title seal-title-italic">rescue &amp; renewal</span>
+            <span className="seal-rule" />
+            <span className="seal-parts">GOD · US · JESUS · NEW LIFE</span>
+          </div>
+          <span className="art-caption">THE GOOD NEWS, HELD TOGETHER</span>
+          <span className="art-spark spark-one" aria-hidden="true">✳</span>
+          <span className="art-spark spark-two" aria-hidden="true">✳</span>
+        </div>
+
+        <a className="scroll-cue" href="#the-story" aria-label="Scroll to the story">
+          <span>Scroll to discover</span>
+          <ArrowDown size={15} aria-hidden="true" />
+        </a>
+      </section>
+
+      <section className="story-section" id="the-story">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">
+              <span className="eyebrow-line" />
+              The gospel rhythm
+            </p>
+            <h2>Four questions.<br />One beautiful answer.</h2>
+          </div>
+          <p className="section-intro">
+            Each part helps us see the next. Together, they tell the true story
+            of God’s love and the hope we have in Christ.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="movement-grid">
+          {movements.map((movement) => (
+            <article
+              className={`movement-card movement-${movement.tone}`}
+              id={movement.id}
+              key={movement.id}
+            >
+              <div className="card-topline">
+                <span className="movement-number">{movement.number}</span>
+                <span className="movement-name">{movement.name}</span>
+              </div>
+              <h3>{movement.question}</h3>
+              <p>{movement.description}</p>
+              <div className="card-bottom">
+                <span>{movement.scripture}</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </div>
+            </article>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="scripture-band">
+        <span className="scripture-mark" aria-hidden="true">“</span>
+        <blockquote>
+          The Lord, the Lord, a God merciful and gracious, slow to anger, and
+          abounding in steadfast love and faithfulness.
+        </blockquote>
+        <cite>Exodus 34:6</cite>
+      </section>
+
+      <section className="invitation">
+        <div>
+          <p className="eyebrow">
+            <span className="eyebrow-line" />
+            There’s room for you in this story
+          </p>
+          <h2>Take a moment.<br />Consider the good news.</h2>
+        </div>
+        <Link className="button button-outline" href="/about">
+          Get to know us <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </section>
+    </main>
   );
 }
