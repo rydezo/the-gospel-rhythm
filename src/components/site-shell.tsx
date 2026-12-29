@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Crown, CircleHelp, Plus, UserRound } from "lucide-react";
 
@@ -15,16 +16,19 @@ function GospelMark() {
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <Link className="brand" href="/" aria-label="The Gospel Rhythm home">
-        <GospelMark />
-        <span>The Gospel Rhythm</span>
+      <Link className="brand header-brand" href="/">
+        <Image
+          className="header-brand-logo"
+          src="/TGR_logo_v1.png"
+          alt=""
+          width={48}
+          height={48}
+        />
+        <span>THE GOSPEL RHYTHM</span>
       </Link>
       <nav className="site-nav" aria-label="Main navigation">
-        <Link href="/#the-story">The story</Link>
-        <Link href="/about">About</Link>
-        <Link className="nav-cta" href="/#response">
-          Your response <span aria-hidden="true">↗</span>
-        </Link>
+        <Link className="nav-button" href="/about">About</Link>
+        <Link className="nav-button" href="/resources">Resources</Link>
       </nav>
     </header>
   );
